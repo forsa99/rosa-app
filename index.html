@@ -1,178 +1,503 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff0f5">
+<meta name="theme-color" content="#d77c9e">
 <title>ROSA | روزا</title>
 <style>
-:root{--pink:#e98caf;--deep:#bd5b83;--pale:#fff0f5;--green:#d9f1e5;--text:#513b47;--muted:#947d89}
-*{box-sizing:border-box}body{margin:0;background:#fff9fc;color:var(--text);font-family:Arial,"Noto Naskh Arabic",sans-serif}
-header{text-align:center;padding:22px 12px 18px;background:linear-gradient(135deg,#ffe0ec,#fff8fb)}
-.logo{width:82px;height:82px;margin:auto auto 7px;display:block}
-h1{margin:0;color:var(--deep);font-size:30px;letter-spacing:2px}header p{margin:7px 0 0;color:#805d6d}
-main{max-width:1050px;margin:16px auto;padding:0 12px}.card{background:white;border:1px solid #f2dce6;border-radius:18px;padding:15px;margin:13px 0;box-shadow:0 5px 18px #c96a9010}
-h2{font-size:19px;color:var(--deep);margin:0 0 12px}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-button,input{font:inherit;border:1px solid #efd7e1;border-radius:11px;padding:9px 11px;background:white;color:var(--text)}
-button{background:var(--pale);color:var(--deep);font-weight:bold;cursor:pointer}button.main{background:var(--deep);color:white}
-#year{font-size:20px;color:var(--deep);font-weight:bold}
-.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.month{border:1px solid #f3dce6;border-radius:13px;padding:9px;min-width:0}
-.month h3{text-align:center;color:var(--deep);font-size:15px;margin:0 0 7px}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
-.wd{font-size:10px;color:var(--muted);padding:3px 0}.day{border:0;background:transparent;padding:6px 0;font-size:12px;border-radius:7px;min-width:0}
-.day:disabled{color:#d9cbd2}.day.period{background:#f5bfd2;color:#73364f}.day.fertile{background:#d9f1e5;color:#27634a}.day.ovulation{background:#91d2b1;color:#174d37;font-weight:bold}.day.chosen{outline:2px solid var(--deep)}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:12px 0}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:4px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:9px 0}.row label{font-size:14px;color:var(--muted)}
-.note{font-size:12px;line-height:1.7;color:var(--muted)}#chosen{color:var(--deep);font-weight:bold}
-@media(max-width:650px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}.month{padding:7px}.day{font-size:11px;padding:5px 0}}
-@media(max-width:390px){.months{grid-template-columns:1fr}}
+:root{--p:#d77c9e;--d:#a94f78;--g:#c7a45e;--m:#a58bb8;--bg:#fff4f8;--ink:#563747}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#fff9fb,#f8eaf2);font-family:Tahoma,Arial;color:var(--ink)}
+button,input,select,textarea{font:inherit}
+.app{max-width:850px;margin:auto;padding:12px 12px 90px}
+header{background:linear-gradient(130deg,#b9517e,#e69bb8,#a991b9);color:white;text-align:center;padding:25px 12px;border-radius:27px;box-shadow:0 9px 25px #b85c812e;position:relative;overflow:hidden}
+header:before{content:"✿";position:absolute;right:12px;top:-18px;font-size:85px;color:#ffffff35}
+header:after{content:"✿";position:absolute;left:12px;bottom:-28px;font-size:85px;color:#ffffff35}
+.logo{font-size:43px}.brand{font:30px Georgia;letter-spacing:3px;margin:5px}
+.tag{font-size:12px}
+.lang{margin-top:12px}
+.lang button{background:#ffffff28;border:1px solid #ffffff80;color:white;border-radius:20px;padding:7px 15px}
+.decoration{text-align:center;color:var(--g);margin:15px;letter-spacing:8px}
+.page{display:none}.page.active{display:block}
+h2{color:var(--d);font-size:21px}
+h3{color:var(--d);font-size:16px}
+p{line-height:1.8}
+.card{background:linear-gradient(145deg,#fff,#fff8fb);border:1px solid #ecd7df;border-radius:21px;padding:16px;margin:12px 0;box-shadow:0 8px 23px #a94f7812}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.service{text-align:center;min-height:132px;cursor:pointer;position:relative}
+.service:after{content:"✧";position:absolute;top:8px;left:12px;color:var(--g)}
+.ico{font-size:32px;background:#fff0f5;border:1px solid #eed8e1;width:57px;height:57px;border-radius:19px;display:grid;place-items:center;margin:auto auto 10px}
+.service b{color:var(--d);font-size:14px}
+.service small{display:block;color:#987e8c;font-size:11px;margin-top:6px}
+.btn{border:0;background:linear-gradient(120deg,var(--p),var(--d));color:white;border-radius:13px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.btn.gold{background:linear-gradient(120deg,#d8bd7c,#b48b42)}
+.btn.soft{background:#f9eaf1;color:var(--d);border:1px solid #efd8e2}
+.btn.red{background:#b85b6b}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ead4df;border-radius:12px;background:white;color:var(--ink);margin:5px 0 12px}
+label{display:block;color:var(--d);font-size:13px;font-weight:bold;margin-top:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+.result{background:linear-gradient(120deg,#fff0f5,#fff9ec);border:1px solid #ead8b4;padding:14px;border-radius:16px;margin-top:12px;line-height:1.9}
+.hint{font-size:11px;color:#987e8c;line-height:1.8}
+.weekdays,.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.weekdays div{text-align:center;font-size:10px;padding:7px 0;color:#987e8c}
+.day{background:white;border:1px solid #f0e1e8;border-radius:9px;min-height:35px;display:grid;place-items:center;font-size:12px}
+.day.empty{background:transparent;border:0}
+.day.period{background:#f6c6d9;color:#833d5d}
+.day.fertile{background:#dfd3ee;color:#634c81}
+.day.ovulation{background:#b991c9;color:white}
+.day.today{outline:2px solid var(--g)}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+.calendar-head button{background:#f8e8ef;border:0;border-radius:10px;padding:8px;color:var(--d)}
+.yeargrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.mini{background:white;border:1px solid #ecd8e1;border-radius:12px;padding:7px;cursor:pointer}
+.mini b{display:block;text-align:center;font-size:11px;color:var(--d);margin-bottom:5px}
+.minidays{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+.minidays span{text-align:center;font-size:8px;padding:3px 0}
+.minidays .marked{background:#f4c5d8;border-radius:4px}
+.legend{font-size:11px;color:#987e8c;margin-top:10px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 5px}
+.babybox{background:linear-gradient(145deg,#fff0f5,#f0e6f5,#fff8e8);border:1px solid #e5d0a8;border-radius:22px;padding:20px;text-align:center;margin:12px 0}
+.babyart{font-size:75px;filter:drop-shadow(0 5px 5px #a65c7625)}
+.weeknum{font-size:25px;color:var(--d);font-weight:bold}
+.progress{height:10px;background:#f2dce6;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:linear-gradient(90deg,#d77c9e,#c7a45e);width:0}
+.checkitem{display:flex;align-items:center;gap:9px;border-bottom:1px solid #f2e5eb;padding:9px 0;font-size:13px}
+.checkitem input{width:18px;height:18px;margin:0;accent-color:#c45e89}
+.checkitem span{flex:1}
+.moodbtn{font-size:27px;border:1px solid #ecd5e1;background:#fff5f9;border-radius:13px;padding:10px}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:#fff4f8;border:1px solid #efdce5;padding:13px;border-radius:14px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--d)}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;max-width:850px;margin:auto;background:#fffafc;border-top:1px solid #ecdce4;display:flex;justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom))}
+.nav{background:none;border:0;color:#987e8c;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav span{font-size:20px}.nav.active{color:var(--d);font-weight:bold}
+.footer{text-align:center;color:#b39aa6;font-size:10px;margin:25px}
+.hidden{display:none!important}
+@media(max-width:420px){.app{padding:9px 9px 85px}.card{padding:13px}.day{min-height:32px}.nav{font-size:9px}}
 </style>
 </head>
 <body>
+<div class="app">
 <header>
-<svg class="logo" viewBox="0 0 100 100" role="img" aria-label="شعار وردة ROSA">
- <circle cx="50" cy="50" r="46" fill="#fff" stroke="#efbfd1" stroke-width="2"/>
- <path d="M50 76 C45 63 34 58 30 46 C26 34 39 27 48 37 C48 24 66 22 70 35 C75 48 62 59 50 76Z" fill="#e98caf"/>
- <path d="M50 72 C39 61 43 49 51 45 C57 41 64 47 60 54 C57 59 51 60 50 72Z" fill="#bd5b83"/>
- <path d="M50 73 C45 80 38 83 31 82 M50 73 C57 80 65 82 72 78" fill="none" stroke="#6eaa83" stroke-width="3" stroke-linecap="round"/>
- <path d="M49 73 C49 82 49 86 50 90" fill="none" stroke="#6eaa83" stroke-width="3" stroke-linecap="round"/>
-</svg>
-<h1>ROSA 🌹</h1><p>صحتكِ وراحتكِ في مكان واحد</p>
+ <div class="logo">🌹</div>
+ <div class="brand">ROSA | روزا</div>
+ <div class="tag" data-ar="صحتكِ وراحتكِ في مكان واحد" data-fr="Votre santé et votre bien-être">صحتكِ وراحتكِ في مكان واحد</div>
+ <div class="lang"><button onclick="language('ar')">العربية</button> <button onclick="language('fr')">Français</button></div>
 </header>
-<main>
-<section class="card">
- <div class="bar"><h2>🌸 تقويم الدورة السنوي</h2><div class="bar"><button id="prev">السنة السابقة</button><span id="year"></span><button id="next">السنة التالية</button></div></div>
- <p class="note">كتشوفي 12 شهر كاملين، وتقدري تختاري أي نهار. سجلي تاريخ بداية آخر دورة باش تبان التقديرات.</p>
- <div id="months" class="months"></div>
- <div class="legend"><span><i class="dot" style="background:#f5bfd2"></i>الدورة</span><span><i class="dot" style="background:#d9f1e5"></i>الخصوبة التقديرية</span><span><i class="dot" style="background:#91d2b1"></i>التبويض التقديري</span></div>
- <p>اليوم المختار: <span id="chosen">لم تختاري يوماً بعد</span></p>
-</section>
-<section class="card">
- <h2>💗 معلومات دورتك</h2>
- <div class="row"><label for="start">بداية آخر دورة:</label><input id="start" type="date"></div>
- <div class="row"><label for="cycle">طول الدورة المعتاد:</label><input id="cycle" type="number" min="21" max="45" value="28" style="width:85px"> يوم</div>
- <div class="row"><label for="duration">مدة نزول الدم:</label><input id="duration" type="number" min="2" max="10" value="5" style="width:85px"> أيام</div>
- <div class="row"><button class="main" id="save">حفظ المعلومات</button><button id="clear">مسح المعلومات</button></div>
- <p id="status" class="note">المعلومات محفوظة على نفس المتصفح بعد الضغط على حفظ.</p>
+<div class="decoration">✧ ❀ ✧ ❀ ✧</div>
+
+<section id="home" class="page active">
+ <h2 data-ar="مرحباً بكِ في ROSA 🌷" data-fr="Bienvenue dans ROSA 🌷">مرحباً بكِ في ROSA 🌷</h2>
+ <p class="hint" data-ar="مساحة خاصة للاهتمام بصحتكِ وراحتكِ." data-fr="Un espace pour prendre soin de vous.">مساحة خاصة للاهتمام بصحتكِ وراحتكِ.</p>
+ <div class="grid" id="services"></div>
+ <div class="result" style="text-align:center">🌸 <b data-ar="اعتني بنفسكِ، فأنتِ تستحقين ذلك." data-fr="Prenez soin de vous, vous le méritez.">اعتني بنفسكِ، فأنتِ تستحقين ذلك.</b></div>
 </section>
 
-<section class="card" id="pregnancy">
- <h2>🤰 متابعة الحمل وتطور الجنين</h2>
- <p class="note">أدخلي أول يوم من آخر دورة شهرية، باش نحسب عمر الحمل وموعد الولادة المتوقع بشكل تقريبي.</p>
- <div class="row"><label for="pregStart">أول يوم من آخر دورة:</label><input id="pregStart" type="date"></div>
- <div class="row"><button class="main" id="pregCalc">احسبي متابعة الحمل</button><button id="pregClear">مسح</button></div>
- <div id="pregResult" class="note" aria-live="polite">لم يتم إدخال تاريخ بعد.</div>
- <div id="babyStage" style="display:none;background:#fff5f9;border-radius:14px;padding:13px;margin-top:12px">
-  <h3 id="babyTitle" style="color:#bd5b83;margin:0 0 7px"></h3>
-  <p id="babyText" style="margin:0;line-height:1.8"></p>
+<section id="cycle" class="page">
+ <h2 data-ar="🌸 الدورة الشهرية" data-fr="🌸 Cycle menstruel">🌸 الدورة الشهرية</h2>
+ <div class="card">
+  <label data-ar="أول يوم من آخر دورة" data-fr="Premier jour des dernières règles">أول يوم من آخر دورة</label><input type="date" id="periodDate">
+  <label data-ar="طول الدورة بالأيام" data-fr="Durée du cycle">طول الدورة بالأيام</label><input type="number" id="cycleLen" value="28" min="15" max="45">
+  <label data-ar="مدة الحيض" data-fr="Durée des règles">مدة الحيض</label><input type="number" id="periodLen" value="5" min="1" max="10">
+  <button class="btn" onclick="saveCycle()" data-ar="حفظ وحساب" data-fr="Enregistrer et calculer">حفظ وحساب</button>
+  <div id="cycleResult" class="result hidden"></div>
  </div>
- <p class="note">موعد الولادة وعمر الحمل تقديريان، وقد يختلفان حسب طول الدورة ونتيجة الإيكو/السونار. الطبيبة أو القابلة هي المرجع لتأكيد عمر الحمل ومتابعته. هاد المعلومات للتثقيف فقط وما كتغنيش عن المتابعة الطبية.</p>
+ <div class="card">
+  <div class="calendar-head"><button onclick="moveMonth(-1)">❮</button><b id="monthName"></b><button onclick="moveMonth(1)">❯</button></div>
+  <div class="weekdays" id="weekdays"></div><div class="calendar" id="calendar"></div>
+  <div class="legend">🔴 <span data-ar="الدورة" data-fr="Règles">الدورة</span>　🟣 <span data-ar="الخصوبة" data-fr="Fertilité">الخصوبة</span>　💜 <span data-ar="التبويض" data-fr="Ovulation">التبويض</span></div>
+ </div>
+ <div class="card"><h3 data-ar="التقويم السنوي" data-fr="Calendrier annuel">التقويم السنوي</h3><div class="calendar-head"><button onclick="yearMove(-1)">❮</button><b id="yearName"></b><button onclick="yearMove(1)">❯</button></div><div id="yearGrid" class="yeargrid"></div></div>
+ <p class="hint" data-ar="هذه توقعات تقريبية وليست وسيلة لمنع الحمل." data-fr="Ces prévisions sont approximatives et ne constituent pas une contraception.">هذه توقعات تقريبية وليست وسيلة لمنع الحمل.</p>
 </section>
 
-<section class="card"><h2>🔒 الخصوصية والتنبيه</h2><p class="note">هذه نسخة تجريبية تحفظ البيانات محلياً في المتصفح على هذا الجهاز. لا تستخدميها كبديل عن الاستشارة الطبية. حساب الدورة والخصوبة تقريبي، وليس وسيلة لمنع الحمل أو ضمان حدوثه. إذا كانت الدورة غير منتظمة أو لديك أعراض مقلقة، استشيري مختصة صحية.</p></section>
-</main>
-<footer class="note" style="text-align:center;padding:15px">ROSA 🌹 · نسخة تجريبية أولية</footer>
+<section id="pregnancy" class="page">
+ <h2 data-ar="🤰 متابعة الحمل ونمو الجنين" data-fr="🤰 Suivi de grossesse">🤰 متابعة الحمل ونمو الجنين</h2>
+ <div class="card">
+  <label data-ar="أول يوم من آخر دورة شهرية" data-fr="Premier jour des dernières règles">أول يوم من آخر دورة شهرية</label>
+  <input type="date" id="lmp">
+  <button class="btn" onclick="pregnancy()" data-ar="احسبي عمر الحمل" data-fr="Calculer la grossesse">احسبي عمر الحمل</button>
+  <div id="pregInfo" class="hidden">
+   <div class="babybox"><div class="babyart" id="babyArt">🤰</div><div class="weeknum" id="weekNumber"></div><p id="weekDays"></p></div>
+   <div class="statgrid"><div class="stat"><b id="due"></b><span data-ar="موعد الولادة المتوقع" data-fr="Date prévue">موعد الولادة المتوقع</span></div><div class="stat"><b id="leftDays"></b><span data-ar="الأيام المتبقية تقريباً" data-fr="Jours restants">الأيام المتبقية تقريباً</span></div></div>
+   <div class="progress"><div id="pregProgress"></div></div>
+   <div class="result"><b id="babyTitle"></b><p id="babyText"></p></div>
+   <label data-ar="اختاري أسبوعاً لمشاهدة تطوره" data-fr="Choisissez une semaine">اختاري أسبوعاً لمشاهدة تطوره</label>
+   <input type="range" id="weekSlider" min="1" max="40" value="12" oninput="showWeek(+this.value)">
+   <div class="result" id="weekDetails"></div>
+  </div>
+ </div>
+ <p class="hint" data-ar="الرسمة رمزية تعليمية وليست صورة طبية حقيقية. الحساب تقريبي ويجب تأكيد عمر الحمل لدى الطبيب." data-fr="L’illustration est symbolique. Confirmez l’âge de grossesse auprès d’un professionnel de santé.">الرسمة رمزية تعليمية وليست صورة طبية حقيقية. الحساب تقريبي ويجب تأكيد عمر الحمل لدى الطبيب.</p>
+ <div class="card"><h3 data-ar="📸 ذكرياتي خلال الحمل" data-fr="📸 Souvenirs de grossesse">📸 ذكرياتي خلال الحمل</h3>
+  <textarea id="memoryText" rows="3" placeholder="اكتبي ملاحظاتك وذكرياتك..."></textarea>
+  <input type="file" id="memoryPhoto" accept="image/*">
+  <button class="btn" onclick="saveMemory()" data-ar="حفظ الذكرى" data-fr="Enregistrer">حفظ الذكرى</button>
+  <div id="memoryList"></div>
+ </div>
+</section>
+
+<section id="fertility" class="page">
+ <h2 data-ar="💗 التبويض والخصوبة" data-fr="💗 Ovulation et fertilité">💗 التبويض والخصوبة</h2>
+ <div class="card">
+  <label data-ar="أول يوم من آخر دورة" data-fr="Premier jour des dernières règles">أول يوم من آخر دورة</label><input type="date" id="fertDate">
+  <label data-ar="طول الدورة" data-fr="Durée du cycle">طول الدورة</label><input type="number" id="fertLen" value="28">
+  <button class="btn" onclick="fertility()" data-ar="حساب الخصوبة" data-fr="Calculer">حساب الخصوبة</button>
+  <div id="fertResult" class="result hidden"></div>
+ </div>
+ <p class="hint" data-ar="التبويض تقديري وقد يتغير، ولا تصلح هذه الحسابات لمنع الحمل." data-fr="L’ovulation est estimative et ces calculs ne sont pas une contraception.">التبويض تقديري وقد يتغير، ولا تصلح هذه الحسابات لمنع الحمل.</p>
+</section>
+
+<section id="mood" class="page">
+ <h2 data-ar="💗 مفكرة الحالة النفسية" data-fr="💗 Journal d’humeur">💗 مفكرة الحالة النفسية</h2>
+ <div class="card">
+  <label data-ar="كيف تشعرين اليوم؟" data-fr="Comment vous sentez-vous ?">كيف تشعرين اليوم؟</label>
+  <div class="row">
+   <button class="moodbtn" onclick="chooseMood('😊')">😊</button><button class="moodbtn" onclick="chooseMood('🥰')">🥰</button><button class="moodbtn" onclick="chooseMood('😔')">😔</button><button class="moodbtn" onclick="chooseMood('😣')">😣</button><button class="moodbtn" onclick="chooseMood('😴')">😴</button>
+  </div>
+  <input id="moodNote" placeholder="ملاحظاتك...">
+  <button class="btn" onclick="saveMood()" data-ar="حفظ حالتي" data-fr="Enregistrer">حفظ حالتي</button>
+  <div id="moodList"></div>
+ </div>
+</section>
+
+<section id="water" class="page">
+ <h2 data-ar="💧 تتبع شرب الماء" data-fr="💧 Suivi de l’eau">💧 تتبع شرب الماء</h2>
+ <div class="card">
+  <div class="babybox"><div class="babyart">💧</div><div class="weeknum"><span id="waterCount">0</span> / 8</div><p data-ar="كؤوس الماء اليوم" data-fr="Verres d’eau aujourd’hui">كؤوس الماء اليوم</p></div>
+  <button class="btn" onclick="addWater(1)">＋ <span data-ar="إضافة كأس" data-fr="Ajouter un verre">إضافة كأس</span></button>
+  <button class="btn soft" onclick="addWater(-1)">−</button>
+  <button class="btn soft" onclick="resetWater()" data-ar="إعادة ضبط اليوم" data-fr="Réinitialiser">إعادة ضبط اليوم</button>
+ </div>
+</section>
+
+<section id="sleep" class="page">
+ <h2 data-ar="🌙 تتبع النوم" data-fr="🌙 Suivi du sommeil">🌙 تتبع النوم</h2>
+ <div class="card">
+  <label data-ar="عدد ساعات النوم" data-fr="Heures de sommeil">عدد ساعات النوم</label><input type="number" id="sleepHours" min="0" max="24" step=".5">
+  <label data-ar="جودة النوم" data-fr="Qualité du sommeil">جودة النوم</label><select id="sleepQuality"><option>جيدة</option><option>متوسطة</option><option>ضعيفة</option></select>
+  <button class="btn" onclick="saveSleep()" data-ar="حفظ" data-fr="Enregistrer">حفظ</button>
+  <div id="sleepList"></div>
+ </div>
+</section>
+
+<section id="food" class="page">
+ <h2 data-ar="🍓 مفكرة التغذية والوجبات" data-fr="🍓 Journal alimentaire">🍓 مفكرة التغذية والوجبات</h2>
+ <div class="card">
+  <label data-ar="اسم الوجبة" data-fr="Nom du repas">اسم الوجبة</label><input id="foodName" placeholder="مثلاً: فطور">
+  <label data-ar="السعرات التقريبية" data-fr="Calories approximatives">السعرات التقريبية</label><input type="number" id="foodCalories">
+  <button class="btn" onclick="saveFood()" data-ar="إضافة الوجبة" data-fr="Ajouter">إضافة الوجبة</button>
+  <div id="foodList"></div>
+ </div>
+</section>
+
+<section id="symptoms" class="page">
+ <h2 data-ar="🌸 مفكرة الأعراض" data-fr="🌸 Journal des symptômes">🌸 مفكرة الأعراض</h2>
+ <div class="card">
+  <label data-ar="اختاري الأعراض" data-fr="Choisissez les symptômes">اختاري الأعراض</label>
+  <div id="symptomChoices"></div>
+  <label data-ar="ملاحظات إضافية" data-fr="Notes supplémentaires">ملاحظات إضافية</label><textarea id="symptomNote" rows="3"></textarea>
+  <button class="btn" onclick="saveSymptoms()" data-ar="حفظ الأعراض" data-fr="Enregistrer">حفظ الأعراض</button>
+  <div id="symptomList"></div>
+ </div>
+</section>
+
+<section id="bag" class="page">
+ <h2 data-ar="👜 حقيبة الولادة" data-fr="👜 Sac de maternité">👜 حقيبة الولادة</h2>
+ <div class="card">
+  <p class="hint" data-ar="علّمي على كل غرض وجدتيه. تقدري تزيدي أغراض من اختيارك." data-fr="Cochez les articles préparés. Vous pouvez ajouter vos propres articles.">علّمي على كل غرض وجدتيه. تقدري تزيدي أغراض من اختيارك.</p>
+  <div class="progress"><div id="bagProgress"></div></div><b id="bagPercent">0%</b>
+  <div class="row"><button class="btn soft" onclick="bagTab('mother')" data-ar="الأم" data-fr="Maman">الأم</button><button class="btn soft" onclick="bagTab('baby')" data-ar="المولود" data-fr="Bébé">المولود</button><button class="btn soft" onclick="bagTab('partner')" data-ar="المرافق" data-fr="Accompagnant">المرافق</button></div>
+  <div id="bagItems"></div>
+  <label data-ar="إضافة غرض جديد" data-fr="Ajouter un article">إضافة غرض جديد</label><div class="row"><input id="newBagItem" placeholder="اسم الغرض"><button class="btn" onclick="addBagItem()">＋</button></div>
+ </div>
+ <p class="hint" data-ar="اللائحة عامة، وقد تختلف الاحتياجات حسب المستشفى وتعليمات الطبيب." data-fr="Cette liste est générale. Les besoins varient selon la maternité et les conseils médicaux.">اللائحة عامة، وقد تختلف الاحتياجات حسب المستشفى وتعليمات الطبيب.</p>
+</section>
+
+<section id="calories" class="page">
+ <h2 data-ar="🍓 حساب السعرات" data-fr="🍓 Calcul des calories">🍓 حساب السعرات</h2>
+ <div class="card">
+  <label data-ar="العمر" data-fr="Âge">العمر</label><input type="number" id="age">
+  <label data-ar="الوزن بالكيلوغرام" data-fr="Poids en kg">الوزن بالكيلوغرام</label><input type="number" id="weight">
+  <label data-ar="الطول بالسنتيمتر" data-fr="Taille en cm">الطول بالسنتيمتر</label><input type="number" id="height">
+  <label data-ar="النشاط" data-fr="Activité">النشاط</label><select id="activity"><option value="1.2">قليل الحركة</option><option value="1.375">نشاط خفيف</option><option value="1.55">نشاط متوسط</option><option value="1.725">نشاط مرتفع</option></select>
+  <button class="btn" onclick="calculateCalories()" data-ar="احسبي" data-fr="Calculer">احسبي</button><div id="calorieResult" class="result hidden"></div>
+ </div>
+ <p class="hint" data-ar="هذا تقدير عام وليس وصفة غذائية. خلال الحمل والرضاعة استشيري مختصاً قبل تغيير نظامك." data-fr="Estimation générale. Pendant la grossesse ou l’allaitement, demandez conseil à un professionnel.">هذا تقدير عام وليس وصفة غذائية. خلال الحمل والرضاعة استشيري مختصاً قبل تغيير نظامك.</p>
+</section>
+
+<section id="reports" class="page">
+ <h2 data-ar="📖 تقاريري" data-fr="📖 Mes rapports">📖 تقاريري</h2>
+ <div class="card" id="reportContent"></div>
+</section>
+
+<section id="privacy" class="page">
+ <h2 data-ar="🔒 الخصوصية" data-fr="🔒 Confidentialité">🔒 الخصوصية</h2>
+ <div class="card">
+  <h3 data-ar="بياناتكِ تبقى على جهازكِ" data-fr="Vos données restent sur votre appareil">بياناتكِ تبقى على جهازكِ</h3>
+  <p class="hint" data-ar="يستخدم هذا النموذج التخزين المحلي في المتصفح لحفظ البيانات. حذف بيانات المتصفح أو تغيير الجهاز قد يؤدي إلى فقدانها. لا يتطلب حساباً." data-fr="Cette version utilise le stockage local du navigateur. Effacer les données du navigateur ou changer d’appareil peut entraîner leur perte. Aucun compte requis.">يستخدم هذا النموذج التخزين المحلي في المتصفح لحفظ البيانات. حذف بيانات المتصفح أو تغيير الجهاز قد يؤدي إلى فقدانها. لا يتطلب حساباً.</p>
+  <p class="hint" data-ar="ROSA أداة متابعة وتثقيف وليست بديلاً عن الطبيب أو التشخيص الطبي." data-fr="ROSA est un outil de suivi et d’information, pas un substitut au médecin.">ROSA أداة متابعة وتثقيف وليست بديلاً عن الطبيب أو التشخيص الطبي.</p>
+  <button class="btn red" onclick="deleteData()" data-ar="حذف جميع بياناتي" data-fr="Supprimer toutes mes données">حذف جميع بياناتي</button>
+ </div>
+</section>
+<div class="footer">🌹 ROSA | روزا — <span data-ar="صحتكِ وراحتكِ أولويتنا" data-fr="Votre bien-être avant tout">صحتكِ وراحتكِ أولويتنا</span></div>
+</div>
+
+<nav class="bottom">
+ <button class="nav active" data-id="home" onclick="openPage('home')"><span>🏡</span><b data-ar="الرئيسية" data-fr="Accueil">الرئيسية</b></button>
+ <button class="nav" data-id="cycle" onclick="openPage('cycle')"><span>🌸</span><b data-ar="الدورة" data-fr="Cycle">الدورة</b></button>
+ <button class="nav" data-id="pregnancy" onclick="openPage('pregnancy')"><span>🤰</span><b data-ar="الحمل" data-fr="Grossesse">الحمل</b></button>
+ <button class="nav" data-id="bag" onclick="openPage('bag')"><span>👜</span><b data-ar="الحقيبة" data-fr="Sac">الحقيبة</b></button>
+ <button class="nav" data-id="reports" onclick="openPage('reports')"><span>📖</span><b data-ar="تقاريري" data-fr="Rapports">تقاريري</b></button>
+</nav>
+
 <script>
-const monthNames=['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'];
-const week=['ح','ن','ث','ر','خ','ج','س'];
-let yearNow=new Date().getFullYear(), chosen='';
-let info={start:'',cycle:28,duration:5};
-try{info={...info,...JSON.parse(localStorage.getItem('rosa_cycle')||'{}')}}catch(e){}
-document.getElementById('start').value=info.start||'';
-document.getElementById('cycle').value=info.cycle||28;
-document.getElementById('duration').value=info.duration||5;
-const dateFrom=s=>{if(!s)return null;let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const dayKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-function diff(a,b){return Math.round((a-b)/86400000)}
-function markDate(d){
- const start=dateFrom(info.start);if(!start)return '';
- const delta=diff(d,start);if(delta<0)return '';
- const cycle=Math.max(21,Math.min(45,Number(info.cycle)||28));
- const duration=Math.max(2,Math.min(10,Number(info.duration)||5));
- const pos=delta%cycle;
- if(pos<duration)return 'period';
- const ov=cycle-14;
- if(pos===ov)return 'ovulation';
- if(pos>=ov-5&&pos<ov)return 'fertile';
- return '';
-}
-function render(){
- document.getElementById('year').textContent=yearNow;
- const host=document.getElementById('months');host.innerHTML='';
- for(let m=0;m<12;m++){
-  const box=document.createElement('div');box.className='month';
-  const title=document.createElement('h3');title.textContent=monthNames[m];box.appendChild(title);
-  const grid=document.createElement('div');grid.className='days';
-  week.forEach(w=>{let s=document.createElement('span');s.className='wd';s.textContent=w;grid.appendChild(s)});
-  const first=new Date(yearNow,m,1), offset=first.getDay(), count=new Date(yearNow,m+1,0).getDate();
-  for(let i=0;i<offset;i++){let blank=document.createElement('span');grid.appendChild(blank)}
-  for(let day=1;day<=count;day++){
-   const d=new Date(yearNow,m,day), b=document.createElement('button');b.className='day';b.textContent=day;
-   const cls=markDate(d);if(cls)b.classList.add(cls);if(chosen===dayKey(d))b.classList.add('chosen');
-   b.addEventListener('click',()=>{chosen=dayKey(d);document.getElementById('chosen').textContent=chosen;render()});
-   grid.appendChild(b);
-  }
-  box.appendChild(grid);host.appendChild(box);
- }
-}
-document.getElementById('prev').onclick=()=>{yearNow--;render()};
-document.getElementById('next').onclick=()=>{yearNow++;render()};
-document.getElementById('save').onclick=()=>{
- info={start:document.getElementById('start').value,cycle:Number(document.getElementById('cycle').value)||28,duration:Number(document.getElementById('duration').value)||5};
- localStorage.setItem('rosa_cycle',JSON.stringify(info));
- document.getElementById('status').textContent='تم حفظ معلوماتك على هذا الجهاز 🌸';render();
-};
-document.getElementById('clear').onclick=()=>{
- if(confirm('واش متأكدة بغيتي تمسحي معلومات الدورة؟')){
-  localStorage.removeItem('rosa_cycle');info={start:'',cycle:28,duration:5};
-  document.getElementById('start').value='';document.getElementById('cycle').value=28;document.getElementById('duration').value=5;
-  document.getElementById('status').textContent='تم مسح المعلومات.';render();
- }
-};
+const $=id=>document.getElementById(id);
+let lang='ar';
+let data=JSON.parse(localStorage.getItem('ROSA_DATA')||'{}');
+function save(){localStorage.setItem('ROSA_DATA',JSON.stringify(data))}
+function t(a,f){return lang==='ar'?a:f}
+function dateObj(s){let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function addDays(d,n){let x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x}
+function dateStr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fmt(d){return d.toLocaleDateString(lang==='ar'?'ar-MA':'fr-FR')}
+function diff(a,b){return Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/86400000)}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
-const pregnancyNotes = [
- [1,4,'بداية الحمل','في هاد المرحلة كيتحسب عمر الحمل من أول يوم لآخر دورة. غالباً الإخصاب والانغراس كيوقعو فبداية الحمل المحسوب، ومازال ما كيبانش الجنين بالسونار في البداية.'],
- [5,8,'بداية تكوّن الأعضاء','كيبدا الأنبوب العصبي والقلب وأساسيات الدماغ والحبل الشوكي والأطراف تتكوّن. المتابعة الطبية مهمة، وما يمكنش الاعتماد على الأعراض وحدها.'],
- [9,12,'نهاية الثلث الأول','كتستمر الأعضاء الرئيسية فالتكوّن، وكتبدا ملامح الوجه والأصابع تبان أكثر. الطبيب/ة يقدر يحدد الفحوصات المناسبة حسب الحالة.'],
- [13,16,'بداية الثلث الثاني','كيواصل الجنين النمو، وكتتطور العظام والعضلات والحركة. بعض النساء كيحسو بالحركة لاحقاً، خصوصاً فالحمل الأول.'],
- [17,20,'منتصف الحمل تقريباً','الحركة كتولي أوضح تدريجياً، وقد يُعرض فحص تشريحي بالسونار حسب توجيه الطبيب/ة.'],
- [21,24,'نمو الحواس والرئتين','كيستمر نمو الدماغ والحواس والرئتين، ولكن الرئتين مازال خاصهم وقت باش ينضجو.'],
- [25,28,'نهاية الثلث الثاني','كيزيد الوزن وكيستمر تطور الدماغ والرئتين. المتابعة كتراقب نمو الجنين وصحة الأم.'],
- [29,32,'بداية الثلث الثالث','كيستمر تراكم الدهون ونضج الدماغ والرئتين، وقد تتغير وضعية الجنين استعداداً للولادة.'],
- [33,36,'الاستعداد للولادة','كيواصل الجنين اكتساب الوزن ونضج الأعضاء. الوضعية والنمو كيتابعو مع المختص/ة.'],
- [37,40,'قرب موعد الولادة','الحمل كيوصل للمدة الكاملة تقريباً، والموعد المتوقع غير تقديري. تواصلي مع الطاقم الصحي عند أي علامة تستدعي التقييم.']
+const services=[
+ ['cycle','🌸','الدورة الشهرية','Cycle menstruel','تقويم شهري وسنوي','Calendrier mensuel et annuel'],
+ ['pregnancy','🤰','متابعة الحمل','Suivi de grossesse','تطور الجنين أسبوعياً','Développement semaine par semaine'],
+ ['fertility','💗','التبويض والخصوبة','Ovulation et fertilité','حساب الأيام الخصبة','Jours fertiles estimés'],
+ ['mood','😊','الحالة النفسية','Humeur','مفكرة المزاج اليومي','Journal d’humeur'],
+ ['water','💧','شرب الماء','Hydratation','تتبعي كؤوس الماء','Suivez votre hydratation'],
+ ['sleep','🌙','النوم','Sommeil','ساعات النوم وجودته','Heures et qualité du sommeil'],
+ ['food','🍓','التغذية والوجبات','Nutrition','سجلي وجباتك','Notez vos repas'],
+ ['symptoms','🌷','الأعراض','Symptômes','تتبعي الأعراض اليومية','Suivez vos symptômes'],
+ ['bag','👜','حقيبة الولادة','Sac de maternité','لائحة تحضيرات الولادة','Liste de préparation'],
+ ['calories','⚖️','السعرات الحرارية','Calories','حساب الاحتياجات اليومية','Besoins quotidiens'],
+ ['reports','📖','تقاريري','Mes rapports','ملخص معلوماتك','Résumé de vos données'],
+ ['privacy','🔒','الخصوصية','Confidentialité','إدارة بياناتك','Vos données']
 ];
-function calculatePregnancy(){
- const raw=document.getElementById('pregStart').value;
- const result=document.getElementById('pregResult');
- const stage=document.getElementById('babyStage');
- if(!raw){result.textContent='اختاري أول يوم من آخر دورة أولاً.';stage.style.display='none';return;}
- const lmp=dateFrom(raw), today=new Date(); today.setHours(0,0,0,0);
- const days=diff(today,lmp);
- if(days<0){result.textContent='التاريخ المختار فالمستقبل. راجعي التاريخ.';stage.style.display='none';return;}
- if(days>310){result.textContent='التاريخ بعيد بزاف للحساب داخل هاد النسخة. تأكدي من التاريخ واستشيري المختصة.';stage.style.display='none';return;}
- const weeks=Math.floor(days/7), extra=days%7;
- const due=new Date(lmp); due.setDate(due.getDate()+280);
- const trimester=weeks<14?'الثلث الأول':weeks<28?'الثلث الثاني':'الثلث الثالث';
- result.innerHTML=`<strong>عمر الحمل التقديري: ${weeks} أسبوع و${extra} يوم.</strong><br>المرحلة: ${trimester}.<br>موعد الولادة المتوقع: ${due.toLocaleDateString('ar-MA')}.`;
- const note=pregnancyNotes.find(n=>weeks>=n[0]&&weeks<=n[1]) || pregnancyNotes[pregnancyNotes.length-1];
- document.getElementById('babyTitle').textContent=`الأسبوع ${weeks}: ${note[2]}`;
- document.getElementById('babyText').textContent=note[3];
- stage.style.display='block';
- try{localStorage.setItem('rosa_preg_start',raw)}catch(e){}
+function drawServices(){
+ $('services').innerHTML=services.map(s=>`<div class="card service" onclick="openPage('${s[0]}')"><div class="ico">${s[1]}</div><b>${t(s[2],s[3])}</b><small>${t(s[4],s[5])}</small></div>`).join('');
 }
-const savedPreg=localStorage.getItem('rosa_preg_start');
-if(savedPreg)document.getElementById('pregStart').value=savedPreg;
-document.getElementById('pregCalc').addEventListener('click',calculatePregnancy);
-document.getElementById('pregClear').addEventListener('click',()=>{
- document.getElementById('pregStart').value='';
- document.getElementById('pregResult').textContent='لم يتم إدخال تاريخ بعد.';
- document.getElementById('babyStage').style.display='none';
- localStorage.removeItem('rosa_preg_start');
-});
+function language(l){
+ lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-ar]').forEach(e=>e.textContent=e.dataset[l]);
+ drawServices();renderCalendar();renderYear();renderBag();renderAllLists();
+}
+function openPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.id===id));
+ if(id==='cycle'){renderCalendar();renderYear()}
+ if(id==='bag')renderBag();
+ if(id==='reports')report();
+ if(id==='mood'||id==='sleep'||id==='food'||id==='symptoms')renderAllLists();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
 
-render();
+/* الدورة والتقويم */
+let view=new Date(),yearView=new Date().getFullYear();
+function saveCycle(){
+ let date=$('periodDate').value,len=+$('cycleLen').value,per=+$('periodLen').value;
+ if(!date||len<15||len>45||per<1||per>10){alert(t('تحققي من البيانات.','Vérifiez les données.'));return}
+ data.cycle={date,len,per};save();cycleSummary();renderCalendar();renderYear();
+}
+function cycleInfo(d){
+ if(!data.cycle)return null;
+ let start=dateObj(data.cycle.date),offset=((diff(start,d)%data.cycle.len)+data.cycle.len)%data.cycle.len;
+ let ov=data.cycle.len-14;
+ return {period:offset<data.cycle.per,ovulation:offset===ov,fertile:offset>=ov-5&&offset<=ov};
+}
+function cycleSummary(){
+ if(!data.cycle)return;
+ let next=addDays(dateObj(data.cycle.date),data.cycle.len);
+ $('cycleResult').classList.remove('hidden');
+ $('cycleResult').innerHTML=`<b>${t('الدورة القادمة المتوقعة:','Prochaines règles estimées :')}</b> ${fmt(next)}`;
+}
+function renderCalendar(){
+ if(!$('calendar'))return;
+ let y=view.getFullYear(),m=view.getMonth(),first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate();
+ $('monthName').textContent=(lang==='ar'?['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر']:['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'])[m]+' '+y;
+ $('weekdays').innerHTML=(lang==='ar'?['ح','ن','ث','ر','خ','ج','س']:['D','L','M','M','J','V','S']).map(x=>`<div>${x}</div>`).join('');
+ let html='';for(let i=0;i<first;i++)html+='<div class="day empty"></div>';
+ for(let d=1;d<=count;d++){
+  let date=new Date(y,m,d),info=cycleInfo(date),cls='day';
+  if(info){if(info.period)cls+=' period';else if(info.ovulation)cls+=' ovulation';else if(info.fertile)cls+=' fertile'}
+  if(dateStr(date)===dateStr(new Date()))cls+=' today';
+  html+=`<div class="${cls}">${d}</div>`;
+ }
+ $('calendar').innerHTML=html;
+}
+function moveMonth(n){view=new Date(view.getFullYear(),view.getMonth()+n,1);renderCalendar()}
+function yearMove(n){yearView+=n;renderYear()}
+function renderYear(){
+ if(!$('yearGrid'))return;
+ $('yearName').textContent=yearView;
+ let names=lang==='ar'?['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ let html='';
+ for(let m=0;m<12;m++){
+  let first=new Date(yearView,m,1).getDay(),count=new Date(yearView,m+1,0).getDate(),cells='';
+  for(let i=0;i<first;i++)cells+='<span></span>';
+  for(let d=1;d<=count;d++){let inf=cycleInfo(new Date(yearView,m,d));cells+=`<span class="${inf&&inf.period?'marked':''}">${d}</span>`}
+  html+=`<div class="mini" onclick="view=new Date(${yearView},${m},1);renderCalendar()"><b>${names[m]}</b><div class="minidays">${cells}</div></div>`;
+ }
+ $('yearGrid').innerHTML=html;
+}
+
+/* الخصوبة */
+function fertility(){
+ let s=$('fertDate').value,len=+$('fertLen').value;
+ if(!s||len<15||len>45){alert(t('أدخلي البيانات الصحيحة','Saisissez des données valides'));return}
+ let ov=addDays(dateObj(s),len-14),from=addDays(ov,-5),to=addDays(ov,1);
+ $('fertResult').classList.remove('hidden');
+ $('fertResult').innerHTML=`<b>${t('أيام الخصوبة التقريبية:','Jours fertiles estimés :')}</b><br>${fmt(from)} — ${fmt(to)}<br><b>${t('التبويض المتوقع:','Ovulation estimée :')}</b> ${fmt(ov)}`;
+}
+
+/* الحمل */
+function pregnancy(){
+ let s=$('lmp').value;if(!s){alert(t('أدخلي تاريخ آخر دورة.','Saisissez la date des dernières règles.'));return}
+ let start=dateObj(s),today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+ let days=diff(start,today);if(days<0||days>315){alert(t('تحققي من التاريخ.','Vérifiez la date.'));return}
+ let w=Math.floor(days/7),d=days%7,due=addDays(start,280);
+ $('pregInfo').classList.remove('hidden');$('weekSlider').value=w||1;
+ $('weekNumber').textContent=t('الأسبوع ','Semaine ')+w;
+ $('weekDays').textContent=t('و '+d+' أيام','et '+d+' jours');
+ $('due').textContent=fmt(due);$('leftDays').textContent=Math.max(0,diff(today,due));
+ $('pregProgress').style.width=Math.min(100,days/280*100)+'%';
+ showWeek(w||1);
+}
+function showWeek(w){
+ let stages=[
+ [4,'بداية تشكل الجنين','Les premières étapes commencent.','🌱'],
+ [8,'تتشكل بدايات الأعضاء ويبدأ القلب بالنمو.','Les premiers organes se forment.','🫧'],
+ [12,'تتطور الأطراف وملامح الوجه.','Les membres et le visage se développent.','🤍'],
+ [16,'يستمر نمو الجسم وتتحسن الحركة.','Le corps grandit et les mouvements évoluent.','👶'],
+ [20,'تتطور الحواس ويستمر نمو الجنين.','Les sens se développent.','👶'],
+ [24,'يستمر نمو الدماغ والرئتين.','Le cerveau et les poumons se développent.','🤰'],
+ [28,'يزداد وزن الجنين وتتطور وظائف الجسم.','Le bébé prend du poids.','🤰'],
+ [32,'يواصل الجنين الاستعداد للحياة خارج الرحم.','Le bébé se prépare à la vie extérieure.','🤱'],
+ [36,'يقترب موعد الولادة ويستمر النضج.','La naissance approche.','🤱'],
+ [40,'موعد الولادة المتوقع قريب.','La date prévue approche.','🌸']
+ ];
+ let item=stages[0];for(let x of stages)if(w>=x[0])item=x;
+ $('babyArt').textContent=item[3];$('babyTitle').textContent=t('تطور الأسبوع '+w,'Développement de la semaine '+w);
+ $('babyText').textContent=t(item[1],item[2]);
+ $('weekDetails').textContent=t(item[1],item[2]);
+}
+
+/* ذكريات الحمل */
+function saveMemory(){
+ let text=$('memoryText').value.trim();if(!text){alert(t('اكتبي ذكرى أولاً.','Écrivez un souvenir.'));return}
+ data.memories=data.memories||[];data.memories.unshift({text,date:dateStr(new Date())});save();$('memoryText').value='';renderMemories();
+}
+function renderMemories(){
+ let arr=data.memories||[];$('memoryList').innerHTML=arr.map(x=>`<div class="result">${escapeHTML(x.text)}<br><small>${x.date}</small></div>`).join('');
+}
+
+/* الحالة النفسية */
+let selectedMood='';
+function chooseMood(m){selectedMood=m;document.querySelectorAll('.moodbtn').forEach(b=>b.style.borderColor=b.textContent===m?'#b9517e':'#ecd5e1')}
+function saveMood(){
+ if(!selectedMood){alert(t('اختاري حالتكِ أولاً.','Choisissez votre humeur.'));return}
+ data.moods=data.moods||[];data.moods.unshift({m:selectedMood,n:$('moodNote').value,date:dateStr(new Date())});save();$('moodNote').value='';selectedMood='';renderAllLists();
+}
+
+/* الماء */
+function waterToday(){return data.water&&data.water.date===dateStr(new Date())?data.water.count:0}
+function addWater(n){data.water={date:dateStr(new Date()),count:Math.max(0,Math.min(20,waterToday()+n))};save();renderWater()}
+function resetWater(){data.water={date:dateStr(new Date()),count:0};save();renderWater()}
+function renderWater(){$('waterCount').textContent=waterToday()}
+
+/* النوم */
+function saveSleep(){
+ let h=+$('sleepHours').value;if(h<0||h>24){alert(t('أدخلي عدد ساعات صحيحاً.','Saisissez un nombre valide.'));return}
+ data.sleep=data.sleep||[];data.sleep.unshift({h,q:$('sleepQuality').value,date:dateStr(new Date())});save();$('sleepHours').value='';renderAllLists();
+}
+
+/* الوجبات */
+function saveFood(){
+ let n=$('foodName').value.trim(),c=+$('foodCalories').value;if(!n||c<=0){alert(t('أدخلي اسم الوجبة والسعرات.','Saisissez le repas et les calories.'));return}
+ data.food=data.food||[];data.food.unshift({n,c,date:dateStr(new Date())});save();$('foodName').value='';$('foodCalories').value='';renderAllLists();
+}
+
+/* الأعراض */
+const symptoms=['صداع','تقلصات','انتفاخ','ألم الظهر','تعب','غثيان','ألم الثدي'];
+const symptomsFr=['Maux de tête','Crampes','Ballonnements','Mal de dos','Fatigue','Nausées','Douleur mammaire'];
+function drawSymptoms(){
+ $('symptomChoices').innerHTML=symptoms.map((s,i)=>`<label class="checkitem"><input type="checkbox" value="${i}"><span>${t(s,symptomsFr[i])}</span></label>`).join('');
+}
+function saveSymptoms(){
+ let selected=[...document.querySelectorAll('#symptomChoices input:checked')].map(x=>symptoms[+x.value]);
+ if(!selected.length){alert(t('اختاري عرضاً واحداً على الأقل.','Choisissez au moins un symptôme.'));return}
+ data.symptoms=data.symptoms||[];data.symptoms.unshift({s:selected,n:$('symptomNote').value,date:dateStr(new Date())});save();$('symptomNote').value='';drawSymptoms();renderAllLists();
+}
+
+/* حقيبة الولادة */
+const defaults={
+ mother:['ملابس مريحة','ملابس داخلية','فوط صحية خاصة بالنفاس','أدوات النظافة الشخصية','شبشب','منشفة','ملف الوثائق الطبية','شاحن الهاتف'],
+ baby:['ملابس المولود','حفاضات حديثي الولادة','مناديل أو قطن','غطاء أو بطانية','قبعة وجوارب','منشفة صغيرة','ملابس الخروج'],
+ partner:['بطاقة التعريف','الهاتف والشاحن','ماء ووجبة خفيفة','نقود أو بطاقة بنكية','أرقام التواصل']
+};
+const defaultsFr={
+ mother:['Vêtements confortables','Sous-vêtements','Serviettes maternité','Produits d’hygiène','Chaussons','Serviette','Dossier médical','Chargeur'],
+ baby:['Vêtements bébé','Couches nouveau-né','Lingettes ou coton','Couverture','Bonnet et chaussettes','Petite serviette','Tenue de sortie'],
+ partner:['Carte d’identité','Téléphone et chargeur','Eau et collation','Argent ou carte bancaire','Contacts utiles']
+};
+let bagSection='mother';
+function bagTab(s){bagSection=s;renderBag()}
+function getBag(){data.bag=data.bag||{};data.bag[bagSection]=data.bag[bagSection]||defaults[bagSection].map((n,i)=>({n,done:false,custom:false}));return data.bag[bagSection]}
+function renderBag(){
+ if(!$('bagItems'))return;
+ let items=getBag(),done=items.filter(x=>x.done).length,total=items.length,pct=total?Math.round(done/total*100):0;
+ $('bagPercent').textContent=pct+'%';$('bagProgress').style.width=pct+'%';
+ $('bagItems').innerHTML=items.map((x,i)=>`<div class="checkitem"><input type="checkbox" ${x.done?'checked':''} onchange="toggleBag(${i},this.checked)"><span>${escapeHTML(x.n)}</span>${x.custom?`<button class="btn soft" onclick="removeBag(${i})">×</button>`:''}</div>`).join('');
+}
+function toggleBag(i,v){let a=getBag();a[i].done=v;save();renderBag()}
+function addBagItem(){let n=$('newBagItem').value.trim();if(!n)return;getBag().push({n,done:false,custom:true});$('newBagItem').value='';save();renderBag()}
+function removeBag(i){getBag().splice(i,1);save();renderBag()}
+
+/* السعرات */
+function calculateCalories(){
+ let age=+$('age').value,w=+$('weight').value,h=+$('height').value,a=+$('activity').value;
+ if(age<15||age>100||w<25||w>300||h<100||h>230){alert(t('تحققي من المعلومات.','Vérifiez les informations.'));return}
+ let result=Math.round((10*w+6.25*h-5*age-161)*a);
+ $('calorieResult').classList.remove('hidden');
+ $('calorieResult').innerHTML=`<b>${t('احتياجك اليومي التقريبي للمحافظة على الوزن:','Besoins estimés pour maintenir le poids :')}</b><br><strong style="font-size:25px;color:#a94f78">${result} kcal</strong>`;
+}
+
+/* التقارير والقوائم */
+function listHTML(arr,fn){
+ return (arr||[]).map(x=>`<div class="result">${fn(x)}</div>`).join('');
+}
+function renderAllLists(){
+ if($('moodList'))$('moodList').innerHTML=listHTML(data.moods,x=>`${x.m} ${escapeHTML(x.n||'')}<br><small>${x.date}</small>`);
+ if($('sleepList'))$('sleepList').innerHTML=listHTML(data.sleep,x=>`${x.h} ${t('ساعة نوم','heures de sommeil')} — ${escapeHTML(x.q)}<br><small>${x.date}</small>`);
+ if($('foodList'))$('foodList').innerHTML=listHTML(data.food,x=>`${escapeHTML(x.n)} — ${x.c} kcal<br><small>${x.date}</small>`);
+ if($('symptomList'))$('symptomList').innerHTML=listHTML(data.symptoms,x=>`${escapeHTML(x.s.join('، '))}<br>${escapeHTML(x.n||'')}<br><small>${x.date}</small>`);
+ renderMemories();renderWater();
+}
+function report(){
+ let c=data.cycle;
+ $('reportContent').innerHTML=`<div class="result">${t('بيانات الدورة: ','Cycle : ')}${c?c.date+' — '+c.len+' '+t('يوماً','jours'):t('غير مسجلة','Non enregistré')}</div>
+ <div class="result">${t('عدد مذكرات المزاج: ','Entrées d’humeur : ')}${(data.moods||[]).length}</div>
+ <div class="result">${t('عدد الوجبات المسجلة: ','Repas enregistrés : ')}${(data.food||[]).length}</div>
+ <div class="result">${t('عدد الأعراض المسجلة: ','Symptômes enregistrés : ')}${(data.symptoms||[]).length}</div>`;
+}
+function deleteData(){
+ if(!confirm(t('هل أنتِ متأكدة من حذف جميع بيانات ROSA؟','Supprimer toutes les données ROSA ?')))return;
+ localStorage.removeItem('ROSA_DATA');location.reload();
+}
+function init(){
+ drawServices();drawSymptoms();
+ if(data.cycle){$('periodDate').value=data.cycle.date;$('cycleLen').value=data.cycle.len;$('periodLen').value=data.cycle.per;cycleSummary()}
+ if(data.cycle)$('fertDate').value=data.cycle.date;
+ renderCalendar();renderYear();renderBag();renderAllLists();
+}
+init();
 </script>
-</body></html>
+</body>
+</html>
