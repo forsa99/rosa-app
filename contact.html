@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#d77c9e">
+<title>اتصل بنا | ROSA</title>
+<meta name="description" content="تواصلي مع فريق ROSA للاستفسارات والاقتراحات والملاحظات.">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Tahoma,sans-serif;
+ background:#fff7fa;
+ color:#553344;
+ line-height:1.9;
+}
+header{
+ background:linear-gradient(135deg,#d77c9e,#a94f78);
+ color:white;
+ text-align:center;
+ padding:38px 15px;
+}
+header h1{margin:0;font-size:32px}
+header p{margin:8px 0 0}
+main{max-width:750px;margin:28px auto;padding:0 16px}
+.card{
+ background:white;
+ padding:25px;
+ margin-bottom:20px;
+ border-radius:20px;
+ box-shadow:0 5px 20px #d77c9e20;
+}
+h2{color:#b65b83;margin-top:0}
+.logo{font-size:45px}
+input,textarea{
+ width:100%;
+ padding:13px;
+ margin:8px 0 15px;
+ border:1px solid #edc6d6;
+ border-radius:12px;
+ font-family:inherit;
+ font-size:15px;
+ background:#fffafd;
+}
+textarea{min-height:130px;resize:vertical}
+button,.button{
+ display:inline-block;
+ border:0;
+ background:linear-gradient(120deg,#d77c9e,#a94f78);
+ color:white;
+ padding:13px 24px;
+ border-radius:14px;
+ font-size:16px;
+ font-weight:bold;
+ text-decoration:none;
+ cursor:pointer;
+}
+button{width:100%}
+a{color:#a94f78;font-weight:bold;text-decoration:none}
+footer{text-align:center;padding:25px;color:#8b6475;font-size:14px}
+.note{font-size:14px;color:#806778}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🌹</div>
+ <h1>اتصل بنا | Contact</h1>
+ <p>ROSA - صحتكِ وراحتكِ في مكان واحد</p>
+</header>
+
+<main>
+
+<section class="card">
+ <h2>💌 يسعدنا تواصلكِ معنا</h2>
+ <p>
+ هل لديكِ سؤال أو اقتراح أو ملاحظة حول ROSA؟
+ يسعدنا الاستماع إليكِ والعمل على تحسين تجربتكِ.
+ </p>
+</section>
+
+<section class="card">
+ <h2>📧 البريد الإلكتروني</h2>
+ <p>يمكنكِ مراسلتنا مباشرة عبر البريد الإلكتروني:</p>
+ <p>
+ <a href="mailto:rosa.contacte@gmail.com">
+ rosa.contacte@gmail.com
+ </a>
+ </p>
+ <a class="button" href="mailto:rosa.contacte@gmail.com?subject=رسالة%20إلى%20ROSA">
+ إرسال رسالة
+ </a>
+</section>
+
+<section class="card">
+ <h2>✉️ نموذج التواصل</h2>
+ <form id="contactForm">
+  <label for="name">الاسم</label>
+  <input id="name" type="text" placeholder="اكتبي اسمك" required>
+
+  <label for="email">البريد الإلكتروني</label>
+  <input id="email" type="email" placeholder="example@email.com" required>
+
+  <label for="subject">موضوع الرسالة</label>
+  <input id="subject" type="text" placeholder="موضوع رسالتك" required>
+
+  <label for="message">الرسالة</label>
+  <textarea id="message" placeholder="اكتبي رسالتك هنا..." required></textarea>
+
+  <button type="submit">إرسال عبر البريد الإلكتروني 💗</button>
+ </form>
+ <p class="note">
+ عند الضغط على الإرسال، سيفتح تطبيق البريد الإلكتروني لديكِ
+ لإرسال الرسالة. لا يتم إرسال النموذج تلقائياً من الموقع.
+ </p>
+</section>
+
+<section class="card">
+ <h2>🔒 خصوصيتكِ</h2>
+ <p>
+ نحترم خصوصيتكِ. اطلعي على سياسة الخصوصية لمعرفة
+ كيفية التعامل مع المعلومات التي تدخلينها في ROSA.
+ </p>
+ <a class="button" href="privacy.html">سياسة الخصوصية</a>
+</section>
+
+<section class="card" style="text-align:center">
+ <a class="button" href="index.html">العودة إلى ROSA 🌸</a>
+</section>
+
+</main>
+
+<footer>
+ © 2026 ROSA | روزا - جميع الحقوق محفوظة
+</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const name=document.getElementById("name").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const subject=document.getElementById("subject").value.trim();
+ const message=document.getElementById("message").value.trim();
+
+ const body=
+ "الاسم: "+name+"\n"+
+ "البريد الإلكتروني: "+email+"\n\n"+
+ "الرسالة:\n"+message;
+
+ const mailto=
+ "mailto:rosa.contacte@gmail.com"+
+ "?subject="+encodeURIComponent(subject)+
+ "&body="+encodeURIComponent(body);
+
+ window.location.href=mailto;
+});
+</script>
+
+</body>
+</html>
