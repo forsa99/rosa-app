@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
+<title>ROSA | روزا</title>
+<style>
+:root{--pink:#e98caf;--deep:#bd5b83;--pale:#fff0f5;--green:#d9f1e5;--text:#513b47;--muted:#947d89}
+*{box-sizing:border-box}body{margin:0;background:#fff9fc;color:var(--text);font-family:Arial,"Noto Naskh Arabic",sans-serif}
+header{text-align:center;padding:22px 12px 18px;background:linear-gradient(135deg,#ffe0ec,#fff8fb)}
+.logo{width:82px;height:82px;margin:auto auto 7px;display:block}
+h1{margin:0;color:var(--deep);font-size:30px;letter-spacing:2px}header p{margin:7px 0 0;color:#805d6d}
+main{max-width:1050px;margin:16px auto;padding:0 12px}.card{background:white;border:1px solid #f2dce6;border-radius:18px;padding:15px;margin:13px 0;box-shadow:0 5px 18px #c96a9010}
+h2{font-size:19px;color:var(--deep);margin:0 0 12px}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+button,input{font:inherit;border:1px solid #efd7e1;border-radius:11px;padding:9px 11px;background:white;color:var(--text)}
+button{background:var(--pale);color:var(--deep);font-weight:bold;cursor:pointer}button.main{background:var(--deep);color:white}
+#year{font-size:20px;color:var(--deep);font-weight:bold}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.month{border:1px solid #f3dce6;border-radius:13px;padding:9px;min-width:0}
+.month h3{text-align:center;color:var(--deep);font-size:15px;margin:0 0 7px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.wd{font-size:10px;color:var(--muted);padding:3px 0}.day{border:0;background:transparent;padding:6px 0;font-size:12px;border-radius:7px;min-width:0}
+.day:disabled{color:#d9cbd2}.day.period{background:#f5bfd2;color:#73364f}.day.fertile{background:#d9f1e5;color:#27634a}.day.ovulation{background:#91d2b1;color:#174d37;font-weight:bold}.day.chosen{outline:2px solid var(--deep)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:12px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:9px 0}.row label{font-size:14px;color:var(--muted)}
+.note{font-size:12px;line-height:1.7;color:var(--muted)}#chosen{color:var(--deep);font-weight:bold}
+@media(max-width:650px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}.month{padding:7px}.day{font-size:11px;padding:5px 0}}
+@media(max-width:390px){.months{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<svg class="logo" viewBox="0 0 100 100" role="img" aria-label="شعار وردة ROSA">
+ <circle cx="50" cy="50" r="46" fill="#fff" stroke="#efbfd1" stroke-width="2"/>
+ <path d="M50 76 C45 63 34 58 30 46 C26 34 39 27 48 37 C48 24 66 22 70 35 C75 48 62 59 50 76Z" fill="#e98caf"/>
+ <path d="M50 72 C39 61 43 49 51 45 C57 41 64 47 60 54 C57 59 51 60 50 72Z" fill="#bd5b83"/>
+ <path d="M50 73 C45 80 38 83 31 82 M50 73 C57 80 65 82 72 78" fill="none" stroke="#6eaa83" stroke-width="3" stroke-linecap="round"/>
+ <path d="M49 73 C49 82 49 86 50 90" fill="none" stroke="#6eaa83" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<h1>ROSA 🌹</h1><p>صحتكِ وراحتكِ في مكان واحد</p>
+</header>
+<main>
+<section class="card">
+ <div class="bar"><h2>🌸 تقويم الدورة السنوي</h2><div class="bar"><button id="prev">السنة السابقة</button><span id="year"></span><button id="next">السنة التالية</button></div></div>
+ <p class="note">كتشوفي 12 شهر كاملين، وتقدري تختاري أي نهار. سجلي تاريخ بداية آخر دورة باش تبان التقديرات.</p>
+ <div id="months" class="months"></div>
+ <div class="legend"><span><i class="dot" style="background:#f5bfd2"></i>الدورة</span><span><i class="dot" style="background:#d9f1e5"></i>الخصوبة التقديرية</span><span><i class="dot" style="background:#91d2b1"></i>التبويض التقديري</span></div>
+ <p>اليوم المختار: <span id="chosen">لم تختاري يوماً بعد</span></p>
+</section>
+<section class="card">
+ <h2>💗 معلومات دورتك</h2>
+ <div class="row"><label for="start">بداية آخر دورة:</label><input id="start" type="date"></div>
+ <div class="row"><label for="cycle">طول الدورة المعتاد:</label><input id="cycle" type="number" min="21" max="45" value="28" style="width:85px"> يوم</div>
+ <div class="row"><label for="duration">مدة نزول الدم:</label><input id="duration" type="number" min="2" max="10" value="5" style="width:85px"> أيام</div>
+ <div class="row"><button class="main" id="save">حفظ المعلومات</button><button id="clear">مسح المعلومات</button></div>
+ <p id="status" class="note">المعلومات محفوظة على نفس المتصفح بعد الضغط على حفظ.</p>
+</section>
+
+<section class="card" id="pregnancy">
+ <h2>🤰 متابعة الحمل وتطور الجنين</h2>
+ <p class="note">أدخلي أول يوم من آخر دورة شهرية، باش نحسب عمر الحمل وموعد الولادة المتوقع بشكل تقريبي.</p>
+ <div class="row"><label for="pregStart">أول يوم من آخر دورة:</label><input id="pregStart" type="date"></div>
+ <div class="row"><button class="main" id="pregCalc">احسبي متابعة الحمل</button><button id="pregClear">مسح</button></div>
+ <div id="pregResult" class="note" aria-live="polite">لم يتم إدخال تاريخ بعد.</div>
+ <div id="babyStage" style="display:none;background:#fff5f9;border-radius:14px;padding:13px;margin-top:12px">
+  <h3 id="babyTitle" style="color:#bd5b83;margin:0 0 7px"></h3>
+  <p id="babyText" style="margin:0;line-height:1.8"></p>
+ </div>
+ <p class="note">موعد الولادة وعمر الحمل تقديريان، وقد يختلفان حسب طول الدورة ونتيجة الإيكو/السونار. الطبيبة أو القابلة هي المرجع لتأكيد عمر الحمل ومتابعته. هاد المعلومات للتثقيف فقط وما كتغنيش عن المتابعة الطبية.</p>
+</section>
+
+<section class="card"><h2>🔒 الخصوصية والتنبيه</h2><p class="note">هذه نسخة تجريبية تحفظ البيانات محلياً في المتصفح على هذا الجهاز. لا تستخدميها كبديل عن الاستشارة الطبية. حساب الدورة والخصوبة تقريبي، وليس وسيلة لمنع الحمل أو ضمان حدوثه. إذا كانت الدورة غير منتظمة أو لديك أعراض مقلقة، استشيري مختصة صحية.</p></section>
+</main>
+<footer class="note" style="text-align:center;padding:15px">ROSA 🌹 · نسخة تجريبية أولية</footer>
+<script>
+const monthNames=['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'];
+const week=['ح','ن','ث','ر','خ','ج','س'];
+let yearNow=new Date().getFullYear(), chosen='';
+let info={start:'',cycle:28,duration:5};
+try{info={...info,...JSON.parse(localStorage.getItem('rosa_cycle')||'{}')}}catch(e){}
+document.getElementById('start').value=info.start||'';
+document.getElementById('cycle').value=info.cycle||28;
+document.getElementById('duration').value=info.duration||5;
+const dateFrom=s=>{if(!s)return null;let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dayKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function diff(a,b){return Math.round((a-b)/86400000)}
+function markDate(d){
+ const start=dateFrom(info.start);if(!start)return '';
+ const delta=diff(d,start);if(delta<0)return '';
+ const cycle=Math.max(21,Math.min(45,Number(info.cycle)||28));
+ const duration=Math.max(2,Math.min(10,Number(info.duration)||5));
+ const pos=delta%cycle;
+ if(pos<duration)return 'period';
+ const ov=cycle-14;
+ if(pos===ov)return 'ovulation';
+ if(pos>=ov-5&&pos<ov)return 'fertile';
+ return '';
+}
+function render(){
+ document.getElementById('year').textContent=yearNow;
+ const host=document.getElementById('months');host.innerHTML='';
+ for(let m=0;m<12;m++){
+  const box=document.createElement('div');box.className='month';
+  const title=document.createElement('h3');title.textContent=monthNames[m];box.appendChild(title);
+  const grid=document.createElement('div');grid.className='days';
+  week.forEach(w=>{let s=document.createElement('span');s.className='wd';s.textContent=w;grid.appendChild(s)});
+  const first=new Date(yearNow,m,1), offset=first.getDay(), count=new Date(yearNow,m+1,0).getDate();
+  for(let i=0;i<offset;i++){let blank=document.createElement('span');grid.appendChild(blank)}
+  for(let day=1;day<=count;day++){
+   const d=new Date(yearNow,m,day), b=document.createElement('button');b.className='day';b.textContent=day;
+   const cls=markDate(d);if(cls)b.classList.add(cls);if(chosen===dayKey(d))b.classList.add('chosen');
+   b.addEventListener('click',()=>{chosen=dayKey(d);document.getElementById('chosen').textContent=chosen;render()});
+   grid.appendChild(b);
+  }
+  box.appendChild(grid);host.appendChild(box);
+ }
+}
+document.getElementById('prev').onclick=()=>{yearNow--;render()};
+document.getElementById('next').onclick=()=>{yearNow++;render()};
+document.getElementById('save').onclick=()=>{
+ info={start:document.getElementById('start').value,cycle:Number(document.getElementById('cycle').value)||28,duration:Number(document.getElementById('duration').value)||5};
+ localStorage.setItem('rosa_cycle',JSON.stringify(info));
+ document.getElementById('status').textContent='تم حفظ معلوماتك على هذا الجهاز 🌸';render();
+};
+document.getElementById('clear').onclick=()=>{
+ if(confirm('واش متأكدة بغيتي تمسحي معلومات الدورة؟')){
+  localStorage.removeItem('rosa_cycle');info={start:'',cycle:28,duration:5};
+  document.getElementById('start').value='';document.getElementById('cycle').value=28;document.getElementById('duration').value=5;
+  document.getElementById('status').textContent='تم مسح المعلومات.';render();
+ }
+};
+
+const pregnancyNotes = [
+ [1,4,'بداية الحمل','في هاد المرحلة كيتحسب عمر الحمل من أول يوم لآخر دورة. غالباً الإخصاب والانغراس كيوقعو فبداية الحمل المحسوب، ومازال ما كيبانش الجنين بالسونار في البداية.'],
+ [5,8,'بداية تكوّن الأعضاء','كيبدا الأنبوب العصبي والقلب وأساسيات الدماغ والحبل الشوكي والأطراف تتكوّن. المتابعة الطبية مهمة، وما يمكنش الاعتماد على الأعراض وحدها.'],
+ [9,12,'نهاية الثلث الأول','كتستمر الأعضاء الرئيسية فالتكوّن، وكتبدا ملامح الوجه والأصابع تبان أكثر. الطبيب/ة يقدر يحدد الفحوصات المناسبة حسب الحالة.'],
+ [13,16,'بداية الثلث الثاني','كيواصل الجنين النمو، وكتتطور العظام والعضلات والحركة. بعض النساء كيحسو بالحركة لاحقاً، خصوصاً فالحمل الأول.'],
+ [17,20,'منتصف الحمل تقريباً','الحركة كتولي أوضح تدريجياً، وقد يُعرض فحص تشريحي بالسونار حسب توجيه الطبيب/ة.'],
+ [21,24,'نمو الحواس والرئتين','كيستمر نمو الدماغ والحواس والرئتين، ولكن الرئتين مازال خاصهم وقت باش ينضجو.'],
+ [25,28,'نهاية الثلث الثاني','كيزيد الوزن وكيستمر تطور الدماغ والرئتين. المتابعة كتراقب نمو الجنين وصحة الأم.'],
+ [29,32,'بداية الثلث الثالث','كيستمر تراكم الدهون ونضج الدماغ والرئتين، وقد تتغير وضعية الجنين استعداداً للولادة.'],
+ [33,36,'الاستعداد للولادة','كيواصل الجنين اكتساب الوزن ونضج الأعضاء. الوضعية والنمو كيتابعو مع المختص/ة.'],
+ [37,40,'قرب موعد الولادة','الحمل كيوصل للمدة الكاملة تقريباً، والموعد المتوقع غير تقديري. تواصلي مع الطاقم الصحي عند أي علامة تستدعي التقييم.']
+];
+function calculatePregnancy(){
+ const raw=document.getElementById('pregStart').value;
+ const result=document.getElementById('pregResult');
+ const stage=document.getElementById('babyStage');
+ if(!raw){result.textContent='اختاري أول يوم من آخر دورة أولاً.';stage.style.display='none';return;}
+ const lmp=dateFrom(raw), today=new Date(); today.setHours(0,0,0,0);
+ const days=diff(today,lmp);
+ if(days<0){result.textContent='التاريخ المختار فالمستقبل. راجعي التاريخ.';stage.style.display='none';return;}
+ if(days>310){result.textContent='التاريخ بعيد بزاف للحساب داخل هاد النسخة. تأكدي من التاريخ واستشيري المختصة.';stage.style.display='none';return;}
+ const weeks=Math.floor(days/7), extra=days%7;
+ const due=new Date(lmp); due.setDate(due.getDate()+280);
+ const trimester=weeks<14?'الثلث الأول':weeks<28?'الثلث الثاني':'الثلث الثالث';
+ result.innerHTML=`<strong>عمر الحمل التقديري: ${weeks} أسبوع و${extra} يوم.</strong><br>المرحلة: ${trimester}.<br>موعد الولادة المتوقع: ${due.toLocaleDateString('ar-MA')}.`;
+ const note=pregnancyNotes.find(n=>weeks>=n[0]&&weeks<=n[1]) || pregnancyNotes[pregnancyNotes.length-1];
+ document.getElementById('babyTitle').textContent=`الأسبوع ${weeks}: ${note[2]}`;
+ document.getElementById('babyText').textContent=note[3];
+ stage.style.display='block';
+ try{localStorage.setItem('rosa_preg_start',raw)}catch(e){}
+}
+const savedPreg=localStorage.getItem('rosa_preg_start');
+if(savedPreg)document.getElementById('pregStart').value=savedPreg;
+document.getElementById('pregCalc').addEventListener('click',calculatePregnancy);
+document.getElementById('pregClear').addEventListener('click',()=>{
+ document.getElementById('pregStart').value='';
+ document.getElementById('pregResult').textContent='لم يتم إدخال تاريخ بعد.';
+ document.getElementById('babyStage').style.display='none';
+ localStorage.removeItem('rosa_preg_start');
+});
+
+render();
+</script>
+</body></html>
